@@ -1,0 +1,56 @@
+@model List<ChronusTodoApp.Models.TodoItem>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do App</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        input {
+            padding: 8px;
+            width: 250px;
+        }
+
+        button {
+            padding: 8px 12px;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Simple To-Do App</h1>
+
+    <form method="post" asp-action="AddTask">
+        <input type="text" name="taskName" placeholder="Enter task" required />
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        @foreach (var item in Model)
+        {
+            <li class="@(item.IsCompleted ? "completed" : "")">
+                @item.TaskName
+
+                @if (!item.IsCompleted)
+                {
+                    <a href="/Todo/CompleteTask/@item.Id">Complete</a>
+                }
+            </li>
+        }
+    </ul>
+
+</body>
+</html>
